@@ -1,0 +1,351 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 690" width="1280" height="690" role="img" aria-labelledby="erd-title erd-desc">
+  <title id="erd-title">Clinical Consultation and Monthly Billing Entity Relationship Diagram</title>
+  <desc id="erd-desc">Crow's-Foot ERD for doctors, patients, consultations, consultation_diagnoses, diagnoses, payments, and monthly_bills.</desc>
+  <defs>
+    <style>
+      .bg { fill: #fafaf9; }
+      .title { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 20px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12.5px; fill: #475569; }
+      .tbl-box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .tbl-box-priv { fill: #ffffff; stroke: #fca5a5; stroke-width: 1.5; }
+      .tbl-hdr { fill: #0f172a; }
+      .tbl-hdr-fin { fill: #1e3a5f; }
+      .tbl-hdr-priv { fill: #7f1d1d; }
+      .tbl-name { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; font-weight: 700; fill: #ffffff; }
+      .col-name { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; fill: #1e293b; }
+      .col-type { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; fill: #64748b; text-anchor: end; }
+      .row-sep { stroke: #f1f5f9; stroke-width: 1; }
+      .badge-pk { fill: #fef3c7; stroke: #f59e0b; stroke-width: 1; }
+      .badge-fk { fill: #dbeafe; stroke: #3b82f6; stroke-width: 1; }
+      .badge-uk { fill: #ede9fe; stroke: #8b5cf6; stroke-width: 1; }
+      .badge-pkfk { fill: #fce7f3; stroke: #db2777; stroke-width: 1; }
+      .badge-txt { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 9px; font-weight: 700; text-anchor: middle; }
+      .txt-pk { fill: #92400e; }
+      .txt-fk { fill: #1d4ed8; }
+      .txt-uk { fill: #5b21b6; }
+      .txt-pkfk { fill: #9d174d; }
+      .rel-solid { fill: none; stroke: #334155; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+      .rel-dash { fill: none; stroke: #334155; stroke-width: 1.75; stroke-dasharray: 6 4; stroke-linecap: round; stroke-linejoin: round; }
+      .crow { fill: none; stroke: #334155; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+      .crow-circle { fill: #fafaf9; stroke: #334155; stroke-width: 1.75; }
+      .crow-circle-priv { fill: #fff5f5; stroke: #334155; stroke-width: 1.75; }
+      .rel-lbl { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 600; fill: #334155; }
+      .priv-zone { fill: #fff5f5; stroke: #dc2626; stroke-width: 1.5; stroke-dasharray: 7 5; }
+      .priv-lbl { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.04em; fill: #991b1b; }
+      .legend-box { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.25; }
+      .legend-hdr { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; fill: #0f172a; }
+      .legend-txt { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 10.5px; fill: #334155; }
+      .legend-mono { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; fill: #0f172a; }
+    </style>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect class="bg" x="0" y="0" width="1280" height="690"/>
+
+  <!-- Header -->
+  <text class="title" x="44" y="38">Clinical Consultation &amp; Monthly Patient Billing - ERD</text>
+  <text class="subtitle" x="44" y="57">Crow's-Foot notation | Integer ZAR cents (20000 = R200.00) | Capture-time fee snapshots | ON DELETE RESTRICT</text>
+
+  <!-- Clinical Privacy Container (Right Column) -->
+  <rect class="priv-zone" x="882" y="72" width="376" height="404" rx="10" ry="10"/>
+  <text class="priv-lbl" x="900" y="95">CLINICAL DETAILS (OMITTED FROM STATEMENT)</text>
+
+  <!-- RELATIONSHIPS -->
+
+  <!-- 1. doctors (1) to consultations (0..*), non-identifying -->
+  <path class="rel-dash" d="M 380 164 L 438 164"/>
+  <line class="crow" x1="362" y1="164" x2="380" y2="164"/>
+  <line class="crow" x1="370" y1="156" x2="370" y2="172"/>
+  <line class="crow" x1="376" y1="156" x2="376" y2="172"/>
+  <circle class="crow-circle" cx="443" cy="164" r="4.5"/>
+  <line class="crow" x1="448" y1="164" x2="462" y2="164"/>
+  <line class="crow" x1="450" y1="164" x2="462" y2="156"/>
+  <line class="crow" x1="450" y1="164" x2="462" y2="172"/>
+  <text class="rel-lbl" x="412" y="152" text-anchor="middle">conducts</text>
+
+  <!-- 2. patients (1) to consultations (0..*), non-identifying -->
+  <path class="rel-dash" d="M 380 346 L 412 346 L 412 260 L 438 260"/>
+  <line class="crow" x1="362" y1="346" x2="380" y2="346"/>
+  <line class="crow" x1="370" y1="338" x2="370" y2="354"/>
+  <line class="crow" x1="376" y1="338" x2="376" y2="354"/>
+  <circle class="crow-circle" cx="443" cy="260" r="4.5"/>
+  <line class="crow" x1="448" y1="260" x2="462" y2="260"/>
+  <line class="crow" x1="450" y1="260" x2="462" y2="252"/>
+  <line class="crow" x1="450" y1="260" x2="462" y2="268"/>
+  <text class="rel-lbl" x="404" y="306" text-anchor="end">attends</text>
+
+  <!-- 3. patients (1) to payments (0..*), non-identifying -->
+  <path class="rel-dash" d="M 203 448 L 203 462"/>
+  <line class="crow" x1="203" y1="430" x2="203" y2="448"/>
+  <line class="crow" x1="195" y1="438" x2="211" y2="438"/>
+  <line class="crow" x1="195" y1="444" x2="211" y2="444"/>
+  <circle class="crow-circle" cx="203" cy="467" r="4.5"/>
+  <line class="crow" x1="203" y1="472" x2="203" y2="486"/>
+  <line class="crow" x1="203" y1="474" x2="195" y2="486"/>
+  <line class="crow" x1="203" y1="474" x2="211" y2="486"/>
+  <text class="rel-lbl" x="217" y="462">makes</text>
+
+  <!-- 4. patients (1) to monthly_bills (0..*), non-identifying -->
+  <path class="rel-dash" d="M 380 396 L 412 396 L 412 556 L 438 556"/>
+  <line class="crow" x1="362" y1="396" x2="380" y2="396"/>
+  <line class="crow" x1="370" y1="388" x2="370" y2="404"/>
+  <line class="crow" x1="376" y1="388" x2="376" y2="404"/>
+  <circle class="crow-circle" cx="443" cy="556" r="4.5"/>
+  <line class="crow" x1="448" y1="556" x2="462" y2="556"/>
+  <line class="crow" x1="450" y1="556" x2="462" y2="548"/>
+  <line class="crow" x1="450" y1="556" x2="462" y2="564"/>
+  <text class="rel-lbl" x="404" y="480" text-anchor="end">receives</text>
+
+  <!-- 5. consultations (1) to consultation_diagnoses (1..*), identifying -->
+  <path class="rel-solid" d="M 796 176 L 904 176"/>
+  <line class="crow" x1="806" y1="168" x2="806" y2="184"/>
+  <line class="crow" x1="812" y1="168" x2="812" y2="184"/>
+  <line class="crow" x1="888" y1="168" x2="888" y2="184"/>
+  <line class="crow" x1="892" y1="176" x2="904" y2="168"/>
+  <line class="crow" x1="892" y1="176" x2="904" y2="184"/>
+  <text class="rel-lbl" x="846" y="165" text-anchor="middle">captures</text>
+  <text class="rel-lbl" x="846" y="194" text-anchor="middle">(1..*)</text>
+
+  <!-- 6. diagnoses (1) to consultation_diagnoses (0..*), identifying -->
+  <path class="rel-solid" d="M 1070 300 L 1070 238"/>
+  <line class="crow" x1="1062" y1="290" x2="1078" y2="290"/>
+  <line class="crow" x1="1062" y1="284" x2="1078" y2="284"/>
+  <circle class="crow-circle-priv" cx="1070" cy="255" r="4.5"/>
+  <line class="crow" x1="1070" y1="250.5" x2="1062" y2="238"/>
+  <line class="crow" x1="1070" y1="250.5" x2="1078" y2="238"/>
+  <text class="rel-lbl" x="1084" y="274">classifies</text>
+
+  <!-- TABLE 1: doctors (x=44, y=92, w=318, h=152) -->
+  <g transform="translate(44, 92)">
+    <rect class="tbl-box" x="0" y="0" width="318" height="152" rx="8" ry="8"/>
+    <path class="tbl-hdr" d="M 8 0 H 310 A 8 8 0 0 1 318 8 V 38 H 0 V 8 A 8 8 0 0 1 8 0 Z"/>
+    <text class="tbl-name" x="14" y="24">doctors</text>
+
+    <rect class="badge-pk" x="12" y="44" width="44" height="16" rx="3" ry="3"/>
+    <text class="badge-txt txt-pk" x="34" y="55">PK</text>
+    <text class="col-name" x="66" y="56">doctor_id</text>
+    <text class="col-type" x="306" y="56">INTEGER</text>
+    <line class="row-sep" x1="0" y1="66" x2="318" y2="66"/>
+
+    <text class="col-name" x="66" y="84">full_name</text>
+    <text class="col-type" x="306" y="84">TEXT</text>
+    <line class="row-sep" x1="0" y1="94" x2="318" y2="94"/>
+
+    <rect class="badge-uk" x="12" y="100" width="44" height="16" rx="3" ry="3"/>
+    <text class="badge-txt txt-uk" x="34" y="111">UK</text>
+    <text class="col-name" x="66" y="112">practice_number</text>
+    <text class="col-type" x="306" y="112">TEXT</text>
+    <line class="row-sep" x1="0" y1="122" x2="318" y2="122"/>
+
+    <text class="col-name" x="66" y="140">rate_per_15min_cents</text>
+    <text class="col-type" x="306" y="140">INTEGER</text>
+  </g>
+
+  <!-- TABLE 2: patients (x=44, y=306, w=318, h=124) -->
+  <g transform="translate(44, 306)">
+    <rect class="tbl-box" x="0" y="0" width="318" height="124" rx="8" ry="8"/>
+    <path class="tbl-hdr" d="M 8 0 H 310 A 8 8 0 0 1 318 8 V 38 H 0 V 8 A 8 8 0 0 1 8 0 Z"/>
+    <text class="tbl-name" x="14" y="24">patients</text>
+
+    <rect class="badge-pk" x="12" y="44" width="44" height="16" rx="3" ry="3"/>
+    <text class="badge-txt txt-pk" x="34" y="55">PK</text>
+    <text class="col-name" x="66" y="56">patient_id</text>
+    <text class="col-type" x="306" y="56">INTEGER</text>
+    <line class="row-sep" x1="0" y1="66" x2="318" y2="66"/>
+
+    <text class="col-name" x="66" y="84">full_name</text>
+    <text class="col-type" x="306" y="84">TEXT</text>
+    <line class="row-sep" x1="0" y1="94" x2="318" y2="94"/>
+
+    <text class="col-name" x="66" y="112">email</text>
+    <text class="col-type" x="306" y="112">TEXT</text>
+  </g>
+
+  <!-- TABLE 3: payments (x=44, y=486, w=318, h=180) -->
+  <g transform="translate(44, 486)">
+    <rect class="tbl-box" x="0" y="0" width="318" height="180" rx="8" ry="8"/>
+    <path class="tbl-hdr-fin" d="M 8 0 H 310 A 8 8 0 0 1 318 8 V 38 H 0 V 8 A 8 8 0 0 1 8 0 Z"/>
+    <text class="tbl-name" x="14" y="24">payments</text>
+
+    <rect class="badge-pk" x="12" y="44" width="44" height="16" rx="3" ry="3"/>
+    <text class="badge-txt txt-pk" x="34" y="55">PK</text>
+    <text class="col-name" x="66" y="56">payment_id</text>
+    <text class="col-type" x="306" y="56">INTEGER</text>
+    <line class="row-sep" x1="0" y1="66" x2="318" y2="66"/>
+
+    <rect class="badge-fk" x="12" y="72" width="44" height="16" rx="3" ry="3"/>
+    <text class="badge-txt txt-fk" x="34" y="83">FK</text>
+    <text class="col-name" x="66" y="84">patient_id</text>
+    <text class="col-type" x="306" y="84">INTEGER</text>
+    <line class="row-sep" x1="0" y1="94" x2="318" y2="94"/>
+
+    <text class="col-name" x="66" y="112">paid_on</text>
+    <text class="col-type" x="306" y="112">TEXT</text>
+    <line class="row-sep" x1="0" y1="122" x2="318" y2="122"/>
+
+    <text class="col-name" x="66" y="140">amount_cents</text>
+    <text class="col-type" x="306" y="140">INTEGER</text>
+    <line class="row-sep" x1="0" y1="150" x2="318" y2="150"/>
+
+    <text class="col-name" x="66" y="168">reference</text>
+    <text class="col-type" x="306" y="168">TEXT</text>
+  </g>
+
+  <!-- TABLE 4: consultations (x=462, y=92, w=334, h=236) -->
+  <g transform="translate(462, 92)">
+    <rect class="tbl-box" x="0" y="0" width="334" height="236" rx="8" ry="8"/>
+    <path class="tbl-hdr" d="M 8 0 H 326 A 8 8 0 0 1 334 8 V 38 H 0 V 8 A 8 8 0 0 1 8 0 Z"/>
+    <text class="tbl-name" x="14" y="24">consultations</text>
+
+    <rect class="badge-pk" x="12" y="44" width="44" height="16" rx="3" ry="3"/>
+    <text class="badge-txt txt-pk" x="34" y="55">PK</text>
+    <text class="col-name" x="66" y="56">consultation_id</text>
+    <text class="col-type" x="322" y="56">INTEGER</text>
+    <line class="row-sep" x1="0" y1="66" x2="334" y2="66"/>
+
+    <rect class="badge-fk" x="12" y="72" width="44" height="16" rx="3" ry="3"/>
+    <text class="badge-txt txt-fk" x="34" y="83">FK</text>
+    <text class="col-name" x="66" y="84">doctor_id</text>
+    <text class="col-type" x="322" y="84">INTEGER</text>
+    <line class="row-sep" x1="0" y1="94" x2="334" y2="94"/>
+
+    <rect class="badge-fk" x="12" y="100" width="44" height="16" rx="3" ry="3"/>
+    <text class="badge-txt txt-fk" x="34" y="111">FK</text>
+    <text class="col-name" x="66" y="112">patient_id</text>
+    <text class="col-type" x="322" y="112">INTEGER</text>
+    <line class="row-sep" x1="0" y1="122" x2="334" y2="122"/>
+
+    <text class="col-name" x="66" y="140">consulted_on</text>
+    <text class="col-type" x="322" y="140">TEXT</text>
+    <line class="row-sep" x1="0" y1="150" x2="334" y2="150"/>
+
+    <text class="col-name" x="66" y="168">started_at</text>
+    <text class="col-type" x="322" y="168">TEXT</text>
+    <line class="row-sep" x1="0" y1="178" x2="334" y2="178"/>
+
+    <text class="col-name" x="66" y="196">duration_minutes</text>
+    <text class="col-type" x="322" y="196">INTEGER</text>
+    <line class="row-sep" x1="0" y1="206" x2="334" y2="206"/>
+
+    <text class="col-name" x="66" y="224">rate_per_15min_cents</text>
+    <text class="col-type" x="322" y="224">INTEGER</text>
+  </g>
+
+  <!-- TABLE 5: monthly_bills (x=462, y=486, w=334, h=180) -->
+  <g transform="translate(462, 486)">
+    <rect class="tbl-box" x="0" y="0" width="334" height="180" rx="8" ry="8"/>
+    <path class="tbl-hdr-fin" d="M 8 0 H 326 A 8 8 0 0 1 334 8 V 38 H 0 V 8 A 8 8 0 0 1 8 0 Z"/>
+    <text class="tbl-name" x="14" y="24">monthly_bills</text>
+
+    <rect class="badge-pk" x="12" y="44" width="44" height="16" rx="3" ry="3"/>
+    <text class="badge-txt txt-pk" x="34" y="55">PK</text>
+    <text class="col-name" x="66" y="56">bill_id</text>
+    <text class="col-type" x="322" y="56">INTEGER</text>
+    <line class="row-sep" x1="0" y1="66" x2="334" y2="66"/>
+
+    <rect class="badge-fk" x="12" y="72" width="44" height="16" rx="3" ry="3"/>
+    <text class="badge-txt txt-fk" x="34" y="83">FK,UK1</text>
+    <text class="col-name" x="66" y="84">patient_id</text>
+    <text class="col-type" x="322" y="84">INTEGER</text>
+    <line class="row-sep" x1="0" y1="94" x2="334" y2="94"/>
+
+    <rect class="badge-uk" x="12" y="100" width="44" height="16" rx="3" ry="3"/>
+    <text class="badge-txt txt-uk" x="34" y="111">UK1</text>
+    <text class="col-name" x="66" y="112">billing_month</text>
+    <text class="col-type" x="322" y="112">TEXT</text>
+    <line class="row-sep" x1="0" y1="122" x2="334" y2="122"/>
+
+    <text class="col-name" x="66" y="140">total_owing_cents</text>
+    <text class="col-type" x="322" y="140">INTEGER</text>
+    <line class="row-sep" x1="0" y1="150" x2="334" y2="150"/>
+
+    <text class="col-name" x="66" y="168">issued_at</text>
+    <text class="col-type" x="322" y="168">TEXT</text>
+  </g>
+
+  <!-- TABLE 6: consultation_diagnoses (x=904, y=114, w=332, h=124) -->
+  <g transform="translate(904, 114)">
+    <rect class="tbl-box-priv" x="0" y="0" width="332" height="124" rx="8" ry="8"/>
+    <path class="tbl-hdr-priv" d="M 8 0 H 324 A 8 8 0 0 1 332 8 V 38 H 0 V 8 A 8 8 0 0 1 8 0 Z"/>
+    <text class="tbl-name" x="14" y="24">consultation_diagnoses</text>
+
+    <rect class="badge-pkfk" x="12" y="44" width="44" height="16" rx="3" ry="3"/>
+    <text class="badge-txt txt-pkfk" x="34" y="55">PK,FK</text>
+    <text class="col-name" x="66" y="56">consultation_id</text>
+    <text class="col-type" x="320" y="56">INTEGER</text>
+    <line class="row-sep" x1="0" y1="66" x2="332" y2="66"/>
+
+    <rect class="badge-pkfk" x="12" y="72" width="44" height="16" rx="3" ry="3"/>
+    <text class="badge-txt txt-pkfk" x="34" y="83">PK,FK</text>
+    <text class="col-name" x="66" y="84">diagnosis_id</text>
+    <text class="col-type" x="320" y="84">INTEGER</text>
+    <line class="row-sep" x1="0" y1="94" x2="332" y2="94"/>
+
+    <text class="col-name" x="66" y="112">fee_charged_cents</text>
+    <text class="col-type" x="320" y="112">INTEGER</text>
+  </g>
+
+  <!-- TABLE 7: diagnoses (x=904, y=300, w=332, h=152) -->
+  <g transform="translate(904, 300)">
+    <rect class="tbl-box-priv" x="0" y="0" width="332" height="152" rx="8" ry="8"/>
+    <path class="tbl-hdr-priv" d="M 8 0 H 324 A 8 8 0 0 1 332 8 V 38 H 0 V 8 A 8 8 0 0 1 8 0 Z"/>
+    <text class="tbl-name" x="14" y="24">diagnoses</text>
+
+    <rect class="badge-pk" x="12" y="44" width="44" height="16" rx="3" ry="3"/>
+    <text class="badge-txt txt-pk" x="34" y="55">PK</text>
+    <text class="col-name" x="66" y="56">diagnosis_id</text>
+    <text class="col-type" x="320" y="56">INTEGER</text>
+    <line class="row-sep" x1="0" y1="66" x2="332" y2="66"/>
+
+    <rect class="badge-uk" x="12" y="72" width="44" height="16" rx="3" ry="3"/>
+    <text class="badge-txt txt-uk" x="34" y="83">UK</text>
+    <text class="col-name" x="66" y="84">code</text>
+    <text class="col-type" x="320" y="84">TEXT</text>
+    <line class="row-sep" x1="0" y1="94" x2="332" y2="94"/>
+
+    <text class="col-name" x="66" y="112">name</text>
+    <text class="col-type" x="320" y="112">TEXT</text>
+    <line class="row-sep" x1="0" y1="122" x2="332" y2="122"/>
+
+    <text class="col-name" x="66" y="140">current_fee_cents</text>
+    <text class="col-type" x="320" y="140">INTEGER</text>
+  </g>
+
+  <!-- LEGEND BOX (x=882, y=496, w=376, h=170) -->
+  <g transform="translate(882, 496)">
+    <rect class="legend-box" x="0" y="0" width="376" height="170" rx="8" ry="8"/>
+    <text class="legend-hdr" x="16" y="23">NOTATION &amp; BILLING RULES</text>
+    <line class="row-sep" x1="0" y1="33" x2="376" y2="33"/>
+
+    <!-- Row 1: Solid vs Dashed -->
+    <line class="rel-solid" x1="16" y1="52" x2="54" y2="52"/>
+    <text class="legend-txt" x="64" y="56">Identifying (PK/FK)</text>
+
+    <line class="rel-dash" x1="196" y1="52" x2="234" y2="52"/>
+    <text class="legend-txt" x="244" y="56">Non-identifying FK</text>
+
+    <!-- Row 2: Crow's-Foot markers -->
+    <line class="crow" x1="16" y1="78" x2="46" y2="78"/>
+    <line class="crow" x1="27" y1="71" x2="27" y2="85"/>
+    <line class="crow" x1="33" y1="71" x2="33" y2="85"/>
+    <text class="legend-txt" x="54" y="82">Mandatory 1</text>
+
+    <line class="crow" x1="148" y1="78" x2="178" y2="78"/>
+    <line class="crow" x1="162" y1="71" x2="162" y2="85"/>
+    <line class="crow" x1="166" y1="78" x2="178" y2="71"/>
+    <line class="crow" x1="166" y1="78" x2="178" y2="85"/>
+    <text class="legend-txt" x="186" y="82">1..*</text>
+
+    <line class="crow" x1="244" y1="78" x2="276" y2="78"/>
+    <circle class="crow-circle" cx="258" cy="78" r="4"/>
+    <line class="crow" x1="264" y1="78" x2="276" y2="71"/>
+    <line class="crow" x1="264" y1="78" x2="276" y2="85"/>
+    <text class="legend-txt" x="284" y="82">0..*</text>
+
+    <!-- Row 3: Rules -->
+    <line class="row-sep" x1="16" y1="96" x2="360" y2="96"/>
+    <text class="legend-mono" x="16" y="116">time = ceil(duration / 15) * rate_per_15min_cents</text>
+    <text class="legend-mono" x="16" y="134">owing = opening + month_charges - month_payments</text>
+    <text class="legend-txt" x="16" y="155">UK1: composite UNIQUE(patient_id, billing_month).</text>
+  </g>
+</svg>
