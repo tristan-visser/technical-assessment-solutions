@@ -1,0 +1,13 @@
+# Core notebook dependencies (Python 3.12+)
+pandas>=3.1,<4
+pyarrow>=20.0
+matplotlib>=3.10
+jinja2>=3.1
+
+# Jupyter and verification
+jupyterlab>=4.6
+ipykernel>=6.29
+nbclient>=0.10
+nbformat>=5.10
+pytest>=8.0
+ruff>=0.14

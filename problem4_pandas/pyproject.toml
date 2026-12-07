@@ -1,0 +1,28 @@
+[project]
+name = "problem4-pandas"
+version = "0.1.0"
+description = "Transaction ledger analysis notebook (Problem 4)"
+requires-python = ">=3.12"
+dependencies = [
+    "jinja2>=3.1",
+    "matplotlib>=3.10",
+    "pandas>=3.1",
+    "pyarrow>=20.0",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=6.29",
+    "jupyterlab>=4.6",
+    "nbclient>=0.10",
+    "nbformat>=5.10",
+    "pytest>=8.0",
+    "ruff>=0.14",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF"]
