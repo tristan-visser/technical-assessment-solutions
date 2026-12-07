@@ -1,0 +1,12 @@
+# 3-column example with explicit employee IDs
+id,name,manager_id
+e01,Jane Patel,
+e02,Tom Kowalczyk,e01
+e03,Samir Haddad,e01
+e04,Chris Chen,e02
+e05,"O'Brien, Meg",e02
+e06,Rachel Okafor,e04
+e07,Ben Lindqvist,e04
+e08,Chris Chen,e03
+e09,Dan Park,e08
+e10,Laura Gomez,e03
