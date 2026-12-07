@@ -1,0 +1,18 @@
+# Build outputs (Problem 2)
+problem2_orgchart/build/
+problem2_orgchart/orgchart
+build/
+*.o
+*.d
+
+# Python / Jupyter caches (Problems 3 & 4)
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# OS files
+.DS_Store
+Thumbs.db
